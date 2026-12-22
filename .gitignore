@@ -1,0 +1,5 @@
+venv/
+.env
+users.db
+__pycache__/
+tmp/

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AskWeb - Sign in</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f3f4f8; color: #1f2430;
+    }
+    .card {
+      width: 100%; max-width: 400px; background: #fff; padding: 32px 28px;
+      border-radius: 14px; box-shadow: 0 8px 30px rgba(20, 30, 70, .10);
+    }
+    h1 { margin: 0 0 4px; font-size: 26px; }
+    .sub { margin: 0 0 22px; color: #6b7280; font-size: 14px; }
+    .tabs { display: flex; background: #eef0f5; border-radius: 10px; padding: 4px; margin-bottom: 20px; }
+    .tabs button {
+      flex: 1; border: 0; background: transparent; padding: 9px; border-radius: 8px;
+      font-size: 14px; font-weight: 600; color: #6b7280; cursor: pointer;
+    }
+    .tabs button.active { background: #fff; color: #2f4bff; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    form { display: none; }
+    form.active { display: block; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+    input {
+      width: 100%; padding: 11px 12px; font-size: 15px; border: 1px solid #d5d9e3;
+      border-radius: 8px; outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus { border-color: #2f4bff; box-shadow: 0 0 0 3px rgba(47, 75, 255, .15); }
+    .submit {
+      width: 100%; margin-top: 22px; padding: 12px; border: 0; border-radius: 8px;
+      background: #2f4bff; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .submit:hover { background: #2640d9; }
+    .msg {
+      margin-bottom: 16px; padding: 10px 12px; border-radius: 8px; font-size: 14px;
+      background: #fdecec; color: #b42318; border: 1px solid #f7c9c5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>AskWeb</h1>
+    <p class="sub">Sign in to start chatting.</p>
+
+    {% if error %}<div class="msg">{{ error }}</div>{% endif %}
+    {% with messages = get_flashed_messages() %}
+      {% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+    {% endwith %}
+
+    <div class="tabs">
+      <button type="button" id="tab-login" class="active">Log in</button>
+      <button type="button" id="tab-signup">Sign up</button>
+    </div>
+
+    <form id="form-login" class="active" method="post" action="/login">
+      <label for="l-email">Email</label>
+      <input id="l-email" name="email" type="email" required autocomplete="email">
+      <label for="l-pass">Password</label>
+      <input id="l-pass" name="password" type="password" required autocomplete="current-password">
+      <button class="submit" type="submit">Log in</button>
+    </form>
+
+    <form id="form-signup" method="post" action="/register">
+      <label for="s-name">Name</label>
+      <input id="s-name" name="name" type="text" required autocomplete="name">
+      <label for="s-email">Email</label>
+      <input id="s-email" name="email" type="email" required autocomplete="email">
+      <label for="s-pass">Password</label>
+      <input id="s-pass" name="password" type="password" required minlength="6" autocomplete="new-password">
+      <button class="submit" type="submit">Create account</button>
+    </form>
+  </div>
+
+  <script>
+    const tabLogin = document.getElementById("tab-login");
+    const tabSignup = document.getElementById("tab-signup");
+    const formLogin = document.getElementById("form-login");
+    const formSignup = document.getElementById("form-signup");
+
+    function show(mode) {
+      const login = mode === "login";
+      tabLogin.classList.toggle("active", login);
+      tabSignup.classList.toggle("active", !login);
+      formLogin.classList.toggle("active", login);
+      formSignup.classList.toggle("active", !login);
+    }
+    tabLogin.addEventListener("click", () => show("login"));
+    tabSignup.addEventListener("click", () => show("signup"));
+    show("{{ mode or 'login' }}");
+  </script>
+</body>
+</html>
